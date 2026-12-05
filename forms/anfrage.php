@@ -41,8 +41,10 @@ $name = field('name');
 $company = field('company');
 $phone = field('phone');
 $email = field('email');
+$fromStreet = field('from_street');
 $fromZip = field('from_zip');
 $fromCity = field('from_city');
+$toStreet = field('to_street');
 $toZip = field('to_zip');
 $toCity = field('to_city');
 $date = field('date');
@@ -79,6 +81,12 @@ if ($email === '') {
     $errors['email'] = 'Bitte geben Sie eine gültige E-Mail-Adresse an, z. B. name@beispiel.at.';
 }
 
+if ($fromStreet === '') {
+    $errors['from_street'] = 'Bitte geben Sie Straße und Hausnummer des Abholorts an.';
+} elseif (!length_between($fromStreet, 1, 150)) {
+    $errors['from_street'] = 'Straße und Hausnummer des Abholorts dürfen höchstens 150 Zeichen lang sein.';
+}
+
 if ($fromZip === '') {
     $errors['from_zip'] = 'Bitte geben Sie die Postleitzahl des Abholorts an.';
 } elseif (!is_zip($fromZip)) {
@@ -89,6 +97,10 @@ if ($fromCity === '') {
     $errors['from_city'] = 'Bitte geben Sie den Abholort an.';
 } elseif (!length_between($fromCity, 1, 100)) {
     $errors['from_city'] = 'Der Abholort darf höchstens 100 Zeichen lang sein.';
+}
+
+if (!length_between($toStreet, 0, 150)) {
+    $errors['to_street'] = 'Straße und Hausnummer des Ziels dürfen höchstens 150 Zeichen lang sein.';
 }
 
 if ($toZip !== '' && !is_zip($toZip)) {
@@ -133,8 +145,12 @@ $details = [
     'Firma' => $company,
     'Telefon' => $phone,
     'E-Mail' => $email,
-    'Abholung' => "{$fromZip} {$fromCity}",
-    'Ziel' => trim("{$toZip} {$toCity}"),
+    'Abholung' => "{$fromStreet}, {$fromZip} {$fromCity}",
+    // Every part of Ziel is optional: join only the filled ones, so there's no stray comma.
+    'Ziel' => implode(', ', array_filter(
+        [$toStreet, trim("{$toZip} {$toCity}")],
+        fn(string $part) => $part !== '',
+    )),
     'Wunschtermin' => format_date($date) . ', ' . TIME_WINDOWS[$timeWindow],
     'Alternativtermin' => $dateAlt === '' ? '' : format_date($dateAlt),
 ];
