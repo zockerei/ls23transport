@@ -154,14 +154,77 @@
           <p>Erreichbar Mo-Sa, 8-18 Uhr</p>
         </div>
 
-        <ul class="site-footer__links">
-          <li>
-            <a href="https://www.instagram.com/ls23transport/"
-              >Instagram: @ls23transport</a
-            >
-          </li>
-          <li><a href="https://auto23haddar.at/">auto23haddar.at</a></li>
-        </ul>
+        <div class="stack">
+          <ul class="social-links">
+            <li>
+              <a
+                class="social-links__link social-links__link--instagram"
+                href="https://www.instagram.com/ls23transport/"
+              >
+                <svg
+                  class="icon icon--filled"
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                >
+                  <use href="/assets/icons/sprite.svg#instagram"></use>
+                </svg>
+                <span class="visually-hidden">Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="social-links__link social-links__link--facebook"
+                href="https://www.facebook.com/61595400724577/"
+              >
+                <svg
+                  class="icon icon--filled"
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                >
+                  <use href="/assets/icons/sprite.svg#facebook"></use>
+                </svg>
+                <span class="visually-hidden">Facebook</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="social-links__link social-links__link--tiktok"
+                href="https://www.tiktok.com/@ls23transport"
+              >
+                <svg
+                  class="icon icon--filled"
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                >
+                  <use href="/assets/icons/sprite.svg#tiktok"></use>
+                </svg>
+                <span class="visually-hidden">TikTok</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="social-links__link social-links__link--youtube"
+                href="https://www.youtube.com/@LS23transport"
+              >
+                <svg
+                  class="icon icon--filled"
+                  aria-hidden="true"
+                  width="24"
+                  height="24"
+                >
+                  <use href="/assets/icons/sprite.svg#youtube"></use>
+                </svg>
+                <span class="visually-hidden">YouTube</span>
+              </a>
+            </li>
+          </ul>
+          <ul class="site-footer__links">
+            <li><a href="https://auto23haddar.at/">auto23haddar.at</a></li>
+          </ul>
+        </div>
 
         <nav aria-label="Rechtliches">
           <ul class="site-footer__links">

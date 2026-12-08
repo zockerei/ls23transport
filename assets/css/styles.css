@@ -291,6 +291,41 @@
     list-style: none;
   }
 
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: -0.625rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-links a {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  .social-links__link--instagram {
+    color: #ff0069;
+  }
+
+  .social-links__link--facebook {
+    color: #0866ff;
+  }
+
+  .social-links__link--tiktok {
+    color: #ffffff;
+  }
+
+  .social-links__link--youtube {
+    color: #ff0000;
+  }
+
+  .social-links a:hover {
+    opacity: 0.8;
+  }
+
   .site-footer__credit {
     grid-column: 1 / -1;
     color: var(--color-text-muted);
@@ -359,6 +394,11 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  .icon--filled {
+    fill: currentColor;
+    stroke: none;
   }
 
   .media {
