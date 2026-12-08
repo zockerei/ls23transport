@@ -279,6 +279,11 @@
     gap: var(--space-l);
   }
 
+  .site-footer__logo {
+    block-size: 3.5rem;
+    inline-size: auto;
+  }
+
   .site-footer__links {
     display: grid;
     gap: var(--space-2xs);
