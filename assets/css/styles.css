@@ -520,6 +520,11 @@
     max-inline-size: 48rem;
   }
 
+  .jobs__media {
+    max-inline-size: 50svh;
+    aspect-ratio: 4 / 5;
+  }
+
   .form {
     display: grid;
     gap: var(--space-xl);
