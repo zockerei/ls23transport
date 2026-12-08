@@ -18,6 +18,17 @@ function format_date(string $value): string
 }
 
 /**
+ * "Hauptstraße 1, 4020 Linz". Every part may be empty (optional address blocks): only the filled
+ * parts are joined, so there's no stray comma. All parts empty gives '', which mail_body() leaves out.
+ */
+function format_address(string $street, string $zip, string $city): string
+{
+    $parts = [$street, trim("{$zip} {$city}")];
+
+    return implode(', ', array_filter($parts, fn(string $part) => $part !== ''));
+}
+
+/**
  * The mail body: intro, then one aligned "Label:  value" line per field, then the long texts as blocks.
  * Empty values (optional fields) are left out.
  *

@@ -47,6 +47,9 @@ $fromCity = field('from_city');
 $toStreet = field('to_street');
 $toZip = field('to_zip');
 $toCity = field('to_city');
+$billingStreet = field('billing_street');
+$billingZip = field('billing_zip');
+$billingCity = field('billing_city');
 $date = field('date');
 $timeWindow = field('time_window');
 $dateAlt = field('date_alt');
@@ -111,6 +114,18 @@ if (!length_between($toCity, 0, 100)) {
     $errors['to_city'] = 'Der Zielort darf höchstens 100 Zeichen lang sein.';
 }
 
+if (!length_between($billingStreet, 0, 150)) {
+    $errors['billing_street'] = 'Straße und Hausnummer der Rechnungsadresse dürfen höchstens 150 Zeichen lang sein.';
+}
+
+if ($billingZip !== '' && !is_zip($billingZip)) {
+    $errors['billing_zip'] = 'Die Postleitzahl der Rechnungsadresse muss 4 Ziffern haben.';
+}
+
+if (!length_between($billingCity, 0, 100)) {
+    $errors['billing_city'] = 'Der Ort der Rechnungsadresse darf höchstens 100 Zeichen lang sein.';
+}
+
 if ($date === '') {
     $errors['date'] = 'Bitte geben Sie einen Wunschtermin an.';
 } elseif (!is_date_in_range($date, MAX_MONTHS)) {
@@ -145,12 +160,9 @@ $details = [
     'Firma' => $company,
     'Telefon' => $phone,
     'E-Mail' => $email,
-    'Abholung' => "{$fromStreet}, {$fromZip} {$fromCity}",
-    // Every part of Ziel is optional: join only the filled ones, so there's no stray comma.
-    'Ziel' => implode(', ', array_filter(
-        [$toStreet, trim("{$toZip} {$toCity}")],
-        fn(string $part) => $part !== '',
-    )),
+    'Abholung' => format_address($fromStreet, $fromZip, $fromCity),
+    'Ziel' => format_address($toStreet, $toZip, $toCity),
+    'Rechnungsadresse' => format_address($billingStreet, $billingZip, $billingCity),
     'Wunschtermin' => format_date($date) . ', ' . TIME_WINDOWS[$timeWindow],
     'Alternativtermin' => $dateAlt === '' ? '' : format_date($dateAlt),
 ];
