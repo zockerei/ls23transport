@@ -435,6 +435,62 @@
               </div>
             </fieldset>
 
+            <fieldset
+              class="form__group"
+              aria-describedby="anfrage-billing-hint"
+            >
+              <legend class="form__legend">
+                Rechnungsadresse <span class="form__optional">(optional)</span>
+              </legend>
+              <p class="field__hint" id="anfrage-billing-hint">
+                Nur ausfüllen, wenn die Rechnung nicht an die Abholadresse gehen
+                soll.
+              </p>
+              <div class="field">
+                <label class="field__label" for="anfrage-billing-street"
+                  >Straße und Hausnummer</label
+                >
+                <input
+                  class="field__input"
+                  type="text"
+                  id="anfrage-billing-street"
+                  name="billing_street"
+                  autocomplete="billing address-line1"
+                  maxlength="150"
+                />
+              </div>
+              <div class="form__row">
+                <div class="field field--zip">
+                  <label class="field__label" for="anfrage-billing-zip"
+                    >PLZ</label
+                  >
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="anfrage-billing-zip"
+                    name="billing_zip"
+                    inputmode="numeric"
+                    autocomplete="billing postal-code"
+                    pattern="[0-9]{4}"
+                    maxlength="4"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="anfrage-billing-city"
+                    >Ort</label
+                  >
+                  <input
+                    class="field__input"
+                    type="text"
+                    id="anfrage-billing-city"
+                    name="billing_city"
+                    autocomplete="billing address-level2"
+                    maxlength="100"
+                  />
+                </div>
+              </div>
+            </fieldset>
+
             <fieldset class="form__group">
               <legend class="form__legend">Termin</legend>
               <div class="form__row">
