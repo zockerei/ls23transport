@@ -1031,7 +1031,7 @@
         <div class="demos demos--full" lang="de-AT">
           <div class="demo theme-light">
             <header class="hero section section--inverse">
-              <div class="container hero__inner">
+              <div class="container split">
                 <div class="hero__content">
                   <hgroup class="section-heading">
                     <h1>
@@ -1057,18 +1057,41 @@
                     </a>
                   </div>
                 </div>
-                <div class="hero__media">
-                  <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="/assets/icons/sprite.svg#truck"></use>
-                  </svg>
-                </div>
+                <picture class="media hero__media">
+                  <source
+                    type="image/avif"
+                    srcset="
+                      /assets/images/van-front-480.avif   480w,
+                      /assets/images/van-front-800.avif   800w,
+                      /assets/images/van-front-1200.avif 1200w,
+                      /assets/images/van-front-1600.avif 1600w,
+                      /assets/images/van-front-2000.avif 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                  />
+                  <img
+                    src="/assets/images/van-front-1200.jpg"
+                    srcset="
+                      /assets/images/van-front-480.jpg   480w,
+                      /assets/images/van-front-800.jpg   800w,
+                      /assets/images/van-front-1200.jpg 1200w,
+                      /assets/images/van-front-1600.jpg 1600w,
+                      /assets/images/van-front-2000.jpg 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                    width="2000"
+                    height="1333"
+                    alt="Weißer Transporter mit Kofferaufbau von LS23 Transport"
+                    fetchpriority="high"
+                  />
+                </picture>
               </div>
             </header>
           </div>
 
           <div class="demo theme-dark">
             <header class="hero section section--inverse">
-              <div class="container hero__inner">
+              <div class="container split">
                 <div class="hero__content">
                   <hgroup class="section-heading">
                     <h1>
@@ -1094,11 +1117,34 @@
                     </a>
                   </div>
                 </div>
-                <div class="hero__media">
-                  <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="/assets/icons/sprite.svg#truck"></use>
-                  </svg>
-                </div>
+                <picture class="media hero__media">
+                  <source
+                    type="image/avif"
+                    srcset="
+                      /assets/images/van-front-480.avif   480w,
+                      /assets/images/van-front-800.avif   800w,
+                      /assets/images/van-front-1200.avif 1200w,
+                      /assets/images/van-front-1600.avif 1600w,
+                      /assets/images/van-front-2000.avif 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                  />
+                  <img
+                    src="/assets/images/van-front-1200.jpg"
+                    srcset="
+                      /assets/images/van-front-480.jpg   480w,
+                      /assets/images/van-front-800.jpg   800w,
+                      /assets/images/van-front-1200.jpg 1200w,
+                      /assets/images/van-front-1600.jpg 1600w,
+                      /assets/images/van-front-2000.jpg 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                    width="2000"
+                    height="1333"
+                    alt="Weißer Transporter mit Kofferaufbau von LS23 Transport"
+                    fetchpriority="high"
+                  />
+                </picture>
               </div>
             </header>
           </div>
@@ -1500,7 +1546,7 @@
         <div class="demos demos--full" lang="de-AT">
           <div class="demo theme-light">
             <div class="section section--surface">
-              <div class="container about__inner">
+              <div class="container split">
                 <div class="about__content stack">
                   <hgroup class="section-heading">
                     <h2>Über uns</h2>
@@ -1515,17 +1561,41 @@
                     Ansprechpartner.
                   </p>
                 </div>
-                <div class="about__media">
-                  <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="/assets/icons/sprite.svg#user"></use>
-                  </svg>
-                </div>
+                <picture class="media about__media">
+                  <source
+                    type="image/avif"
+                    srcset="
+                      /assets/images/owner-cab-480.avif   480w,
+                      /assets/images/owner-cab-800.avif   800w,
+                      /assets/images/owner-cab-1200.avif 1200w,
+                      /assets/images/owner-cab-1600.avif 1600w,
+                      /assets/images/owner-cab-2000.avif 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                  />
+                  <img
+                    src="/assets/images/owner-cab-1200.jpg"
+                    srcset="
+                      /assets/images/owner-cab-480.jpg   480w,
+                      /assets/images/owner-cab-800.jpg   800w,
+                      /assets/images/owner-cab-1200.jpg 1200w,
+                      /assets/images/owner-cab-1600.jpg 1600w,
+                      /assets/images/owner-cab-2000.jpg 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                    width="2000"
+                    height="2000"
+                    alt="Soufyane El Haddar im Fahrerhaus seines Transporters"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>
           <div class="demo theme-dark">
             <div class="section section--surface">
-              <div class="container about__inner">
+              <div class="container split">
                 <div class="about__content stack">
                   <hgroup class="section-heading">
                     <h2>Über uns</h2>
@@ -1540,11 +1610,35 @@
                     Ansprechpartner.
                   </p>
                 </div>
-                <div class="about__media">
-                  <svg class="icon" aria-hidden="true" width="24" height="24">
-                    <use href="/assets/icons/sprite.svg#user"></use>
-                  </svg>
-                </div>
+                <picture class="media about__media">
+                  <source
+                    type="image/avif"
+                    srcset="
+                      /assets/images/owner-cab-480.avif   480w,
+                      /assets/images/owner-cab-800.avif   800w,
+                      /assets/images/owner-cab-1200.avif 1200w,
+                      /assets/images/owner-cab-1600.avif 1600w,
+                      /assets/images/owner-cab-2000.avif 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                  />
+                  <img
+                    src="/assets/images/owner-cab-1200.jpg"
+                    srcset="
+                      /assets/images/owner-cab-480.jpg   480w,
+                      /assets/images/owner-cab-800.jpg   800w,
+                      /assets/images/owner-cab-1200.jpg 1200w,
+                      /assets/images/owner-cab-1600.jpg 1600w,
+                      /assets/images/owner-cab-2000.jpg 2000w
+                    "
+                    sizes="(width >= 72rem) 27rem, (width >= 48rem) calc(40vw - 2rem), calc(100vw - 2rem)"
+                    width="2000"
+                    height="2000"
+                    alt="Soufyane El Haddar im Fahrerhaus seines Transporters"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
           </div>

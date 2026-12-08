@@ -184,6 +184,18 @@
     gap: var(--space-m);
   }
 
+  .split {
+    display: grid;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  @media (width >= 48rem) {
+    .split {
+      grid-template-columns: 3fr 2fr;
+    }
+  }
+
   .section {
     padding-block: var(--space-xl);
   }
@@ -344,6 +356,18 @@
     stroke-linejoin: round;
   }
 
+  .media {
+    overflow: hidden;
+    border-radius: var(--radius-l);
+    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  .media img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
   .button {
     display: inline-flex;
     align-items: center;
@@ -412,12 +436,6 @@
     font-size: var(--step-1);
   }
 
-  .hero__inner {
-    display: grid;
-    align-items: center;
-    gap: var(--space-xl);
-  }
-
   .hero__content {
     display: grid;
     justify-items: start;
@@ -435,19 +453,8 @@
   }
 
   .hero__media {
-    display: grid;
-    place-items: center;
     max-inline-size: 75svh;
     aspect-ratio: 3 / 2;
-    border-radius: var(--radius-l);
-    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
-    color: var(--color-text-muted);
-  }
-
-  .hero__media .icon {
-    inline-size: 4rem;
-    block-size: 4rem;
-    stroke-width: 1.5;
   }
 
   .trust {
@@ -511,6 +518,11 @@
 
   .jobs__offer {
     max-inline-size: 48rem;
+  }
+
+  .jobs__media {
+    max-inline-size: 50svh;
+    aspect-ratio: 4 / 5;
   }
 
   .form {
@@ -801,26 +813,9 @@
     font-size: var(--step-1);
   }
 
-  .about__inner {
-    display: grid;
-    align-items: center;
-    gap: var(--space-xl);
-  }
-
   .about__media {
-    display: grid;
-    place-items: center;
     max-inline-size: 50svh;
     aspect-ratio: 1;
-    border-radius: var(--radius-l);
-    background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
-    color: var(--color-text-muted);
-  }
-
-  .about__media .icon {
-    inline-size: 4rem;
-    block-size: 4rem;
-    stroke-width: 1.5;
   }
 
   .faq {
@@ -913,16 +908,8 @@
   }
 
   @media (width >= 48rem) {
-    .hero__inner {
-      grid-template-columns: 3fr 2fr;
-    }
-
     .process__list {
       grid-template-columns: repeat(3, 1fr);
-    }
-
-    .about__inner {
-      grid-template-columns: 3fr 2fr;
     }
 
     .data-list > div {
