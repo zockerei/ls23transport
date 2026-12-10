@@ -23,3 +23,13 @@ Header always set X-Frame-Options "DENY"
 Header always set Cross-Origin-Opener-Policy "same-origin"
 
 Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'sha256-b4HqmA01eIfTAYTlhUWZcgoulPxJieTEdJIFBdnL35c='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+
+Header set Cache-Control "no-cache"
+
+<FilesMatch "\.(woff2|avif|jpe?g|png|webp)$">
+  Header set Cache-Control "max-age=31536000, immutable"
+</FilesMatch>
+
+<FilesMatch "^(favicon\.(ico|svg)|apple-touch-icon\.png|icon-.+\.png|site\.webmanifest|og-image\.jpg)$">
+  Header set Cache-Control "max-age=86400"
+</FilesMatch>
