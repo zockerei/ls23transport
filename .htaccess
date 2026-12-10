@@ -10,3 +10,8 @@ RedirectMatch 404 /\.(?!well-known(/|$))
 RedirectMatch 404 ^/(docs|scripts|forms/inc)(/|$)
 RedirectMatch 404 ^/(package(-lock)?\.json|eslint\.config\.mjs)$
 RedirectMatch 404 \.md$
+
+AddType application/manifest+json .webmanifest
+
+Header unset X-Powered-By
+Header always unset X-Powered-By
