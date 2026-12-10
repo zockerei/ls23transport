@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /forms/
+
+Sitemap: https://ls23transport.at/sitemap.xml
